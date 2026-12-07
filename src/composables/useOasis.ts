@@ -8,7 +8,7 @@ export interface OasisSession {
 }
 
 const SESSION_KEY = 'oasis_arn_session'
-const API_URL = 'https://api.web4.oasisomniverse.one'
+export const API_URL = import.meta.env.VITE_OASIS_API_URL || 'https://api.web4.oasisomniverse.one'
 
 function loadSession(): OasisSession | null {
   try {
@@ -24,8 +24,15 @@ export function useOasis() {
   async function login(username: string, password: string): Promise<void> {
     const oasis = new OASISClient({ baseUrl: API_URL })
     const result = await oasis.auth.login({ username, password })
-    const karma = await oasis.karma.getKarmaForAvatar({ avatarId: result.avatarId })
-    const sess: OasisSession = { avatarId: result.avatarId, username, karma: karma.total ?? 0 }
+    const authenticated = result.session
+    if (result.isError || !authenticated?.avatarId || !authenticated.jwtToken) {
+      throw new Error(result.message || 'No avatar session was returned.')
+    }
+    const karma = await oasis.karma.getKarmaForAvatar({ avatarId: authenticated.avatarId })
+    if (karma.isError || typeof karma.result !== 'number') {
+      throw new Error(karma.message || 'Could not load avatar Karma.')
+    }
+    const sess: OasisSession = { avatarId: authenticated.avatarId, username: authenticated.username || username, karma: karma.result }
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess))
     _session.value = sess
   }

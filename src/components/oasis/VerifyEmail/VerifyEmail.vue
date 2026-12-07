@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { API_URL } from "../../../composables/useOasis"
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
 const loading = ref(false); const error = ref(''); const sent = ref(false)
 async function resend() {
   loading.value = true; error.value = ''; sent.value = false
-  try { const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' }); await (oasis.auth as any).resendVerificationEmail(); sent.value = true }
+  try { const oasis = new OASISClient({ baseUrl: API_URL }); await (oasis.auth as any).resendVerificationEmail(); sent.value = true }
   catch (e: any) { error.value = e?.message ?? 'Failed to resend.' } finally { loading.value = false }
 }
 </script>

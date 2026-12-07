@@ -8,13 +8,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.4.0",
-    "@oasisomniverse/web4-api": "^2.0.2"
+    "@oasisomniverse/web4-api": "2.2.0",
+    "vue": "^3.4.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.6.2",
     "typescript": "^5.3.3",
     "vite": "^4.5.3",
-    "vue-tsc": "^1.8.27"
+    "vue-tsc": "2.2.12"
   }
 }
