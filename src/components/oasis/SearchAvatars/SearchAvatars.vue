@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { API_URL } from "../../../composables/useOasis"
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
 interface AvatarResult { id: string; username: string; firstName: string; lastName: string; karma: number }
@@ -8,7 +9,7 @@ async function search() {
   if (!query.value.trim()) return
   loading.value = true; error.value = ''; searched.value = false; results.value = []
   try {
-    const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' })
+    const oasis = new OASISClient({ baseUrl: API_URL })
     const res: any = await (oasis.avatar as any).searchAvatars({ searchQuery: query.value })
     results.value = Array.isArray(res?.result) ? res.result : []
     searched.value = true

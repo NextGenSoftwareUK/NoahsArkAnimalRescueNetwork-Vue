@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { API_URL } from "../../../composables/useOasis"
 import { ref } from 'vue'
 import { OASISClient } from '@oasisomniverse/web4-api'
 
@@ -12,7 +13,7 @@ async function submit() {
   if (password.value.length < 6) { error.value = 'Password must be at least 6 characters.'; return }
   loading.value = true; error.value = ''
   try {
-    const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' })
+    const oasis = new OASISClient({ baseUrl: API_URL })
     await (oasis.auth as any).resetPassword({ password: password.value })
     done.value = true
   } catch (e: any) { error.value = e?.message ?? 'Reset failed. Please try again.' }
